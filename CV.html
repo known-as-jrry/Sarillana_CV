@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jerry Sarillana | Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="CV.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="loading">
+
+    <!-- LOADING SCREEN: car calibration -->
+    <div class="loader" id="loader" aria-live="polite">
+        <div class="lights" id="lights"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="loader-car" data-car></div>
+        <div class="loader-road"></div>
+        <p class="loader-title" id="loader-title">Calibrating car</p>
+        <ul class="checks" id="checks">
+            <li>Engine</li><li>ERS</li><li>Tyres</li><li>Aero</li><li>Brakes</li>
+        </ul>
+        <div class="loader-bar"><b id="loader-fill"></b></div>
+        <span class="loader-pct" id="loader-pct">0%</span>
+    </div>
+
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-car" id="bg-car" aria-hidden="true"></div>
+
+    <!-- Scroll track: the car drives as you scroll -->
+    <div class="track" id="track" aria-hidden="true">
+        <div class="trail"></div>
+        <div class="track-car" data-car></div>
+    </div>
+
+    <!-- Welcome car (drives in after the loading screen) -->
+    <div class="welcome" id="welcome" aria-hidden="true">
+        <div class="welcome-bubble">Welcome to my portfolio!<small>Scroll to drive your lap</small></div>
+        <div class="welcome-car" data-car></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="header" id="header">
+        <a href="#home" class="logo split">Jerry <span>Sarillana.</span></a>
+        <i class="bx bx-menu" id="menu-icon"></i>
+        <nav class="navbar">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#toolkit">Toolkit</a>
+            <a href="#projects">Projects</a>
+            <a href="#contacts">Contacts</a>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+            <i class="bx bx-moon"></i>
+        </button>
+    </header>
+
+    <!-- HOME -->
+    <section class="home" id="home">
+        <div class="home-content">
+            <div class="home-box reveal">
+                <span class="greeting">Lights out, welcome to my portfolio</span>
+                <h1 class="split">Hi, It's <span>Jerry</span></h1>
+                <h2>I'm a <span id="typed">Web Developer</span></h2>
+                <p>
+                    I am a motivated Information Technology student passionate
+                    about programming, web development, and technology.
+                    I enjoy learning new skills, solving problems, and creating
+                    practical solutions. I am eager to gain experience,
+                    improve my abilities, and grow as a future IT professional.
+                </p>
+                <div class="social-icn">
+                    <a href="#" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+                    <a href="https://www.facebook.com/jerry.dolauta.sarillana" target="_blank" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+                    <a href="https://www.instagram.com/aym_jrry/?hl=en" target="_blank" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+                </div>
+                <div class="btn-grp">
+                    <a href="#contacts" class="btn">Hire me <i class="bx bx-right-arrow-alt"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="hme-img reveal-left">
+            <div class="image-box"><img src="profile.jpg" alt="Jerry's profile picture"></div>
+        </div>
+    </section>
+
+    <!-- SKILLS TICKER -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Programming</span><span>Troubleshooting</span><span>Digital Illustration</span><span>Photo Editing</span><span>GitHub</span>
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Programming</span><span>Troubleshooting</span><span>Digital Illustration</span><span>Photo Editing</span><span>GitHub</span>
+        </div>
+    </div>
+
+    <!-- TEAM GRID TICKER -->
+    <div class="marquee teams" aria-hidden="true">
+        <div class="marquee-track"><span class="team" style="--t:#3671C6">Red Bull Racing</span><span class="team" style="--t:#E8002D">Ferrari</span><span class="team" style="--t:#27F4D2">Mercedes</span><span class="team" style="--t:#FF8000">McLaren</span><span class="team" style="--t:#229971">Aston Martin</span><span class="team" style="--t:#FF87BC">Alpine</span><span class="team" style="--t:#64C4FF">Williams</span><span class="team" style="--t:#6692FF">Racing Bulls</span><span class="team" style="--t:#F50537">Audi</span><span class="team" style="--t:#B6BABD">Haas</span><span class="team" style="--t:#9aa0a6">Cadillac</span><span class="team" style="--t:#3671C6">Red Bull Racing</span><span class="team" style="--t:#E8002D">Ferrari</span><span class="team" style="--t:#27F4D2">Mercedes</span><span class="team" style="--t:#FF8000">McLaren</span><span class="team" style="--t:#229971">Aston Martin</span><span class="team" style="--t:#FF87BC">Alpine</span><span class="team" style="--t:#64C4FF">Williams</span><span class="team" style="--t:#6692FF">Racing Bulls</span><span class="team" style="--t:#F50537">Audi</span><span class="team" style="--t:#B6BABD">Haas</span><span class="team" style="--t:#9aa0a6">Cadillac</span></div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-img reveal-left">
+            <div class="image-box"><img src="profile.jpg" alt="About Jerry"></div>
+        </div>
+        <div class="about-content reveal-right">
+            <div class="about-box">
+                <span class="section-tag">Get to know me</span>
+                <h2 class="split">About <span>Me</span></h2>
+                <p>
+                    Hi, I'm Jerry, an IT student who loves coding,
+                    digital art, and solving computer problems.
+                    I mix technical skills with a creative eye,
+                    and I'm always ready to learn something new.
+                </p>
+                <div class="more-txt" id="more-txt">
+                    <p>
+                        My main interests include programming basics,
+                        computer troubleshooting, digital illustration,
+                        and photo editing. I enjoy building things
+                        that look good and work well.
+                        I'm always learning, and I'm excited to
+                        keep growing as a developer.
+                    </p>
+                </div>
+                <button id="morebtn" class="btn">Read More <i class="bx bx-chevron-down"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOLKIT -->
+    <section class="toolkit" id="toolkit">
+        <div class="section-heading reveal">
+            <span class="section-tag">My toolbox</span>
+            <h1 class="split">My <span>Toolkit</span></h1>
+            <p>The tools I use to build, fix, and design.</p>
+        </div>
+        <div class="tool-grid">
+            <div class="tool reveal" style="--lv:80"><i class="bx bxl-html5"></i><h3>HTML</h3><div class="bar"><b></b></div></div>
+            <div class="tool reveal" style="--lv:75"><i class="bx bxl-css3"></i><h3>CSS</h3><div class="bar"><b></b></div></div>
+            <div class="tool reveal" style="--lv:65"><i class="bx bxl-javascript"></i><h3>JavaScript</h3><div class="bar"><b></b></div></div>
+            <div class="tool reveal" style="--lv:60"><i class="bx bxl-github"></i><h3>GitHub</h3><div class="bar"><b></b></div></div>
+            <div class="tool reveal" style="--lv:70"><i class="bx bx-code-alt"></i><h3>Programming</h3><div class="bar"><b></b></div></div>
+            <div class="tool reveal" style="--lv:80"><i class="bx bx-wrench"></i><h3>Troubleshooting</h3><div class="bar"><b></b></div></div>
+            <div class="tool reveal" style="--lv:75"><i class="bx bx-palette"></i><h3>Digital Illustration</h3><div class="bar"><b></b></div></div>
+            <div class="tool reveal" style="--lv:75"><i class="bx bx-image-alt"></i><h3>Photo Editing</h3><div class="bar"><b></b></div></div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+        <div class="section-heading reveal">
+            <span class="section-tag">My recent work</span>
+            <h1 class="split">My <span>Projects</span></h1>
+            <p>Four projects from my garage. Open any one and try it.</p>
+        </div>
+
+        <div class="project-container">
+            <div class="project-card reveal">
+                <div class="project-img"><img src="calculator.jpg" alt="Calculator project"></div>
+                <div class="project-info">
+                    <span class="project-number">Sector 1</span>
+                    <h3>Calculator</h3>
+                    <p>A dashboard-style calculator with shift lights, history, and keyboard support.</p>
+                    <button class="project-link" data-open="m-calc">Review project <i class="bx bx-right-arrow-alt"></i></button>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-img art"><i class="bx bx-timer"></i></div>
+                <div class="project-info">
+                    <span class="project-number">Sector 2</span>
+                    <h3>Lights Out</h3>
+                    <p>An F1 start-light reaction test. Beat your best time, but don't jump the start.</p>
+                    <button class="project-link" data-open="m-react">Review project <i class="bx bx-right-arrow-alt"></i></button>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-img art"><i class="bx bx-hand"></i></div>
+                <div class="project-info">
+                    <span class="project-number">Sector 3</span>
+                    <h3>Rock Paper Scissors</h3>
+                    <p>Race the computer for championship points. A win scores 25, like a Grand Prix.</p>
+                    <button class="project-link" data-open="m-rps">Review project <i class="bx bx-right-arrow-alt"></i></button>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-img art"><i class="bx bx-list-check"></i></div>
+                <div class="project-info">
+                    <span class="project-number">Sector 4</span>
+                    <h3>Pit Wall Tasks</h3>
+                    <p>A to-do list that saves your tasks in the browser, so they are there when you return.</p>
+                    <button class="project-link" data-open="m-todo">Review project <i class="bx bx-right-arrow-alt"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="contacts" id="contacts">
+        <div class="section-heading reveal">
+            <span class="section-tag">Let's connect</span>
+            <h1 class="split">Contact <span>Me</span></h1>
+            <p class="contact-desc">Have a question or want to work together? Feel free to send me a message.</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info reveal-left">
+                <div class="contact-box">
+                    <h2>Get In Touch</h2>
+                    <p><i class="bx bx-envelope"></i><span>Email: jackyjakjak97@gmail.com</span></p>
+                    <p><i class="bx bx-phone"></i><span>Phone: +63 9652069942</span></p>
+                    <p><i class="bx bx-map"></i><span>Location: Philippines</span></p>
+                    <div class="social-links">
+                        <a href="#"><i class="bx bxl-facebook"></i></a>
+                        <a href="#"><i class="bx bxl-instagram"></i></a>
+                        <a href="#"><i class="bx bxl-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form reveal-right" id="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="text" placeholder="Subject" required>
+                <textarea placeholder="Your Message" rows="6" required></textarea>
+                <button type="submit" class="btn">Send Message <i class="bx bx-send"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- MODAL: CALCULATOR -->
+    <div class="modal-overlay" id="m-calc">
+        <div class="modal-box">
+            <button class="modal-close" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+            <h2>Calculator</h2>
+            <p>Type, tap, or use your keyboard.</p>
+            <div class="rev-lights" id="rev-lights"></div>
+            <div class="calc-screen" id="calc-screen">
+                <span class="gear" id="calc-gear">N</span>
+                <small id="calc-history">&nbsp;</small>
+                <input type="text" id="calc-display" readonly aria-label="Calculator display">
+            </div>
+            <div class="calculator-buttons">
+                <button data-action="clear" class="clr">C</button>
+                <button data-action="back" class="op">&#9003;</button>
+                <button data-value="/" class="op">&divide;</button>
+                <button data-value="*" class="op">&times;</button>
+                <button data-value="7">7</button>
+                <button data-value="8">8</button>
+                <button data-value="9">9</button>
+                <button data-value="-" class="op">&minus;</button>
+                <button data-value="4">4</button>
+                <button data-value="5">5</button>
+                <button data-value="6">6</button>
+                <button data-value="+" class="op">+</button>
+                <button data-value="1">1</button>
+                <button data-value="2">2</button>
+                <button data-value="3">3</button>
+                <button data-action="calculate" class="eq">=<small>DRS</small></button>
+                <button data-value="0" class="wide">0</button>
+                <button data-value=".">.</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: REACTION TEST -->
+    <div class="modal-overlay" id="m-react">
+        <div class="modal-box">
+            <button class="modal-close" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+            <h2>Lights Out</h2>
+            <p>Press start. When the five lights go out, tap as fast as you can.</p>
+            <div class="lights" id="rt-lights"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="rt-time" id="rt-time">0.000</div>
+            <p class="game-msg" id="rt-msg">Ready when you are.</p>
+            <button class="btn wide-btn" id="rt-btn">Start</button>
+            <p class="rt-best">Best time: <b id="rt-best">--</b></p>
+        </div>
+    </div>
+
+    <!-- MODAL: ROCK PAPER SCISSORS -->
+    <div class="modal-overlay" id="m-rps">
+        <div class="modal-box">
+            <button class="modal-close" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+            <h2>Rock Paper Scissors</h2>
+            <p>Win a round for 25 points. A draw gives both 12.</p>
+            <div class="tower">
+                <div id="row-you"><b>P1</b><span>You</span><em id="rps-you">0</em></div>
+                <div id="row-cpu"><b>P2</b><span>CPU</span><em id="rps-cpu">0</em></div>
+            </div>
+            <div class="arena"><span id="rps-you-pick">?</span><small>vs</small><span id="rps-cpu-pick">?</span></div>
+            <p class="game-msg" id="rps-msg">Pick your move.</p>
+            <div class="rps-picks">
+                <button data-pick="rock" aria-label="Rock">&#9994;</button>
+                <button data-pick="paper" aria-label="Paper">&#9995;</button>
+                <button data-pick="scissors" aria-label="Scissors">&#9996;&#65039;</button>
+            </div>
+            <button class="link-btn" id="rps-reset">Reset points</button>
+        </div>
+    </div>
+
+    <!-- MODAL: TO-DO -->
+    <div class="modal-overlay" id="m-todo">
+        <div class="modal-box">
+            <button class="modal-close" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+            <h2>Pit Wall Tasks</h2>
+            <p>Add a task, tick it off when done. Saved in this browser.</p>
+            <div class="todo-form">
+                <input type="text" id="todo-input" placeholder="New task" maxlength="80">
+                <button class="btn" id="todo-add">Add</button>
+            </div>
+            <ul class="todo-list" id="todo-list"></ul>
+            <div class="todo-foot"><span id="todo-count">0 of 0 done</span><button class="link-btn" id="todo-clear">Clear done</button></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Jerry Sarillana. All Rights Reserved.</p>
+        <a href="#home" aria-label="Back to top"><i class="bx bx-up-arrow-alt"></i></a>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="CV.js"></script>
+</body>
+</html>
